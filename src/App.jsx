@@ -1,12 +1,19 @@
+import { Routes, Route } from "react-router-dom";
 
-import Home from './Pages/Home'
+import Home from "./Pages/Home";
+import CategoryPage from "./pages/drugs/CategoryPage";
 
 const App = () => {
   return (
-    <div>
-     <Home/>
-    </div>
-  )
-}
+    <Routes>
+      <Route path="/" element={<Home />} />
 
-export default App
+      <Route
+        path="/drugs/:category"
+        element={<CategoryPage />}
+      />
+    </Routes>
+  );
+};
+
+export default App;
